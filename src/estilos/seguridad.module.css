@@ -1,0 +1,1899 @@
+/* ==========================================================================
+   SISTEMA DE MONITOREO MULTICÁMARA - ESTILOS PROFESIONALES
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   1. LAYOUT PRINCIPAL
+   ========================================================================== */
+.mainView {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+  background-color: #020617;
+  overflow: hidden;
+}
+
+.areaCamaras {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #020617;
+}
+
+.sidebarAlertas {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+  background-color: #0f172a;
+  border-left: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. GRID DE 16 CÁMARAS (4x4)
+   ========================================================================== */
+.gridCamaras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 12px;
+  padding: 15px;
+  background-color: #0f172a;
+}
+
+.gridCargando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #94a3b8;
+  gap: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #1e293b;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   3. TARJETA DE CÁMARA INDIVIDUAL
+   ========================================================================== */
+.camaraCard {
+  background: #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.camaraCard:hover {
+  border-color: #3b82f6;
+  transform: scale(1.02);
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+}
+
+/* Estados de cámara */
+.estadoActiva {
+  border-color: #10b981;
+}
+
+.estadoInactiva {
+  border-color: #f59e0b;
+}
+
+.estadoError {
+  border-color: #ef4444;
+}
+
+.estadoVacia {
+  border-color: #374151;
+  border-style: dashed;
+}
+
+/* Header de la cámara */
+.camaraHeader {
+  background: rgba(15, 23, 42, 0.95);
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  z-index: 2;
+}
+
+.camaraInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.camaraNumero {
+  background: #3b82f6;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cameraNombre {
+  color: #f1f5f9;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.camaraControles {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.btnPTZ {
+  background: transparent;
+  border: 1px solid #3b82f6;
+  color: #3b82f6;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: all 0.2s;
+}
+
+.btnPTZ:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+.btnCapturaSmall {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: all 0.2s;
+}
+
+.btnCapturaSmall:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.btnCapturaSmall:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}
+
+.btnIcono {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.btnIcono:hover {
+  background: #334155;
+  color: white;
+}
+
+.estadoIndicador {
+  font-size: 0.8rem;
+}
+
+/* Área de video */
+.camaraVideoArea {
+  flex: 1;
+  position: relative;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camaraCanvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camaraOverlay {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  display: flex;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.6rem;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 3px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.camaraFPS {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.tipoBadge {
+  background: #3b82f6;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.55rem;
+}
+
+/* Estados vacíos/inactivos */
+.camaraVacia,
+.camaraInactiva,
+.camaraError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  text-align: center;
+}
+
+.iconoVacio,
+.iconoInactivo,
+.iconoError {
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+.camaraVacia p,
+.camaraInactiva p,
+.camaraError p {
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.textoAyuda {
+  color: #64748b;
+  font-size: 0.65rem;
+}
+
+.errorOverlaySmall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 10;
+}
+
+.flashCaptura {
+  animation: flashEffect 0.6s ease-out;
+}
+
+@keyframes flashEffect {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+  50% { box-shadow: 0 0 20px 10px rgba(59, 130, 246, 0.9); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+/* ==========================================================================
+   4. CÁMARA EXPANDIDA (FULLSCREEN)
+   ========================================================================== */
+.camaraExpandidaOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.camaraExpandidaContenedor {
+  width: 95%;
+  height: 95%;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 2px solid #3b82f6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleUp 0.3s ease-out;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.expandidaHeader {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.expandidaInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.expandidaNumero {
+  background: #3b82f6;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.expandidaNombre {
+  color: #f1f5f9;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.expandidaTipo {
+  background: #334155;
+  color: #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.expandidaControles {
+  display: flex;
+  gap: 10px;
+}
+
+.btnExpandidoControl {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.btnExpandidoControl:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.btnExpandidoControl:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}
+
+.btnActivo {
+  background: #10b981;
+}
+
+.btnCerrarExpandido {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.btnCerrarExpandido:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.expandidaVideoArea {
+  flex: 1;
+  position: relative;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expandidaCanvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.expandidaOverlayInfo {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 20px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px 20px;
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.miniMapa {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid #334155;
+}
+
+.miniMapa:hover {
+  background: rgba(15, 23, 42, 1);
+  border-color: #3b82f6;
+  transform: scale(1.05);
+}
+
+.miniMapaIcono {
+  font-size: 1.2rem;
+}
+
+.miniMapa span {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. CONTROLES PTZ
+   ========================================================================== */
+.ptzPanel {
+  position: absolute;
+  right: 20px;
+  top: 80px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.ptzControles {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 250px;
+}
+
+.ptzHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #334155;
+}
+
+.ptzHeader h4 {
+  color: #f1f5f9;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.ptzEstado {
+  color: #10b981;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ptzDireccional {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ptzFila {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.btnPTZ {
+  background: #334155;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPTZ:hover:not(:disabled) {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+  transform: scale(1.05);
+}
+
+.btnPTZ:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btnPTZ:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnHome {
+  background: #1e293b;
+  font-size: 1rem;
+}
+
+.btnDiagonal {
+  font-size: 1rem;
+}
+
+.ptzZoom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptzZoom label {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ptzZoomBotones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btnZoom {
+  background: #334155;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btnZoom:hover:not(:disabled) {
+  background: #3b82f6;
+  color: white;
+}
+
+.ptzVelocidad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptzVelocidad label {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sliderVelocidad {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #334155;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sliderVelocidad::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+}
+
+.sliderVelocidad::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: none;
+}
+
+.ptzPresets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptzPresets label {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.presetsLista {
+  background: #1e293b;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 60px;
+}
+
+.textoInfo {
+  color: #64748b;
+  font-size: 0.75rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. SIDEBAR - GESTIÓN Y ALERTAS
+   ========================================================================== */
+.headerSidebar {
+  padding: 16px 12px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-bottom: 1px solid #334155;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.headerSidebar p {
+  color: #94a3b8;
+  font-size: 9px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.headerSidebar strong {
+  color: #60a5fa;
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.scrollAlertasContainer {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 8px;
+  background: #0f172a;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+.seccionSidebar {
+  margin-bottom: 15px;
+}
+
+.tituloSeccion {
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.btnConectarCamara {
+  width: 100%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btnConectarCamara:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4);
+}
+
+.separadorSidebar {
+  height: 1px;
+  background: #334155;
+  margin: 15px 0;
+}
+
+.scrollAlertas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vacioText {
+  color: #64748b;
+  text-align: center;
+  padding: 12px 6px;
+  font-size: 0.7rem;
+}
+
+.itemAlerta {
+  background: #1e293b;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  border-left: 3px solid #f59e0b;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.itemAlerta:hover {
+  background: #334155;
+  transform: translateX(-2px);
+}
+
+.iconoAlerta {
+  font-size: 14px;
+  min-width: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.alertaCuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  padding-right: 24px;
+}
+
+.alertaTipo {
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.alertaDetalle {
+  color: #94a3b8;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+
+.alertaHora {
+  color: #64748b;
+  font-size: 0.6rem;
+  margin-top: 2px;
+}
+
+.syncOk {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+}
+
+.syncWait {
+  width: 6px;
+  height: 6px;
+  background: #f59e0b;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.footerSidebar {
+  padding: 12px 8px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #334155;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btnCambioTurno {
+  padding: 10px 8px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.btnCambioTurno:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btnSalir {
+  background: transparent;
+  border: 2px solid #334155;
+  color: #94a3b8;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btnSalir:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ==========================================================================
+   7. MODAL CONECTAR CÁMARA
+   ========================================================================== */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalContenido {
+  background: #1e293b;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 2px solid #3b82f6;
+  overflow: hidden;
+  animation: scaleUp 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.modalHeader h3 {
+  color: #f1f5f9;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btnCerrarModal {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.btnCerrarModal:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.formCamara {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  max-height: calc(90vh - 120px);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroup label {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input,
+.select {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.separador {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 10px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #334155;
+}
+
+.urlPreview {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.urlPreview label {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.urlPreview code {
+  color: #10b981;
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+}
+
+.btnTest {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btnTest:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.btnTest:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}
+
+.testExito,
+.testError {
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.testExito {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #10b981;
+  color: #10b981;
+}
+
+.testError {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+
+.testExito strong,
+.testError strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.testExito p,
+.testError p {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.modalFooter {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #334155;
+}
+
+.btnCancelar,
+.btnGuardar {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btnCancelar {
+  background: transparent;
+  border: 2px solid #334155;
+  color: #94a3b8;
+}
+
+.btnCancelar:hover:not(:disabled) {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.btnGuardar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.btnGuardar:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-2px);
+}
+
+.btnCancelar:disabled,
+.btnGuardar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   8. MODALES EXISTENTES (Evidencia, Cambio Turno)
+   ========================================================================== */
+.modalEvidencia {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.contenidoEvidencia {
+  background: #1e293b;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  overflow: hidden;
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.headerEvidencia {
+  background: #0f172a;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+}
+
+.headerEvidencia h4 {
+  color: #f1f5f9;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.headerEvidencia button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.headerEvidencia button:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.fotoAlerta {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+
+.sinFoto {
+  padding: 60px 20px;
+  text-align: center;
+  color: #64748b;
+  background: #0f172a;
+}
+
+.footerEvidencia {
+  background: #0f172a;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid #334155;
+}
+
+.footerEvidencia p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.footerEvidencia strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.errorOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.95);
+  color: #ef4444;
+  padding: 20px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  z-index: 10;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1400px) {
+  .gridCamaras {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .gridCamaras {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .sidebarAlertas {
+    width: 180px;
+    min-width: 180px;
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainView {
+    flex-direction: column;
+  }
+
+  .areaCamaras {
+    height: 65vh;
+  }
+
+  .sidebarAlertas {
+    width: 100vw;
+    min-width: 100vw;
+    max-width: 100vw;
+    height: 35vh;
+  }
+
+  .gridCamaras {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contenedor del Timeline */
+.timelineContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #334155;
+  z-index: 20;
+}
+
+.timelineBarra {
+  width: 100%;
+  height: 6px;
+  background: #334155;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.timelineProgreso {
+  position: absolute;
+  height: 100%;
+  background: #3b82f6; /* Azul progreso */
+  border-radius: 3px;
+  width: 0%; /* Se controlará con JS */
+}
+
+.timelineControles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.btnTime {
+  background: transparent;
+  border: 1px solid #475569;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.btnTime:hover {
+  background: #1e293b;
+  border-color: #60a5fa;
+}
+
+.badgeLive {
+  background: #ef4444;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.7rem;
+  animation: parpadeo 1s infinite;
+}
+
+.labelsTime {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+
+.sliderTimeline {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #3b82f6;
+}
+
+.badgeLive {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+
+.badgePlayback {
+  color: #f59e0b;
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+
+.btnVolverLive {
+  margin-top: 10px;
+  background: #1e293b;
+  border: 1px solid #3b82f6;
+  color: #60a5fa;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* --- LA CÁMARA PRINCIPAL (POSICIÓN 1) --- */
+.camaraPrincipalWrapper {
+  /* Ocupa 2 columnas y 2 filas */
+  grid-column: span 2;
+  grid-row: span 2;
+  border: 2px solid #3b82f6; /* Borde azul para destacar */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --- LAS CÁMARAS PEQUEÑAS (RESTO) --- */
+.camaraPequenaWrapper {
+  grid-column: span 1;
+  grid-row: span 1;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.camaraPequenaWrapper:hover {
+  transform: scale(1.02);
+  border-color: #475569;
+}
+
+/* --- HEADER INFORMATIVO DEL GRID --- */
+.gridHeaderInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+/* --- ANIMACIÓN PARA EL CARGANDO --- */
+.iconoCargandoAnim {
+  animation: spin 2s linear infinite;
+  color: #3b82f6;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   ESTILOS ADICIONALES PARA CamaraExpandida.jsx
+   Agregar estos estilos a: seguridad.module.css
+   ========================================================= */
+
+/* Mensaje de error cuando el buffer no está disponible */
+.bufferError {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  color: #fbbf24;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-in;
+}
+
+.bufferError svg {
+  color: #f59e0b;
+  margin-bottom: 0.5rem;
+}
+
+.bufferError p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  color: #fff;
+}
+
+.bufferError small {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================================================
+   NOTA: Si ya tienes una animación fadeIn, usa otro nombre
+   como "bufferFadeIn" para evitar conflictos
+   ========================================================= */
+
+   /* =========================================================
+   ESTILOS ADICIONALES PARA CamaraExpandida.jsx
+   Agregar estos estilos a: seguridad.module.css
+   ========================================================= */
+
+/* Mensaje de error cuando el buffer no está disponible */
+.bufferError {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  color: #fbbf24;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-in;
+}
+
+.bufferError svg {
+  color: #f59e0b;
+  margin-bottom: 0.5rem;
+}
+
+.bufferError p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  color: #fff;
+}
+
+.bufferError small {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* flash */
+.flashCaptura {
+    animation: flashEffect 0.5s ease-out;
+}
+
+@keyframes flashEffect {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(2.5) contrast(1.2); }
+    100% { filter: brightness(1); }
+}
+
+.camaraExpandidaOverlay, .camaraMidOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9); /* Fondo negro sólido para tapar el fondo */
+    z-index: 9999; /* Asegura que esté por encima de TODO */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px); /* Difumina el fondo para evitar distracciones */
+}
+
+/* Evita que el scroll del fondo mueva la imagen */
+:global(body.modal-open) {
+    overflow: hidden;
+}
+
+.camaraExpandidaOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Negro casi total */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* El contenedor principal de la vista ampliada */
+.camaraExpandidaContenedor, .camaraMidContenedor {
+    display: flex;
+    flex-direction: column;
+    max-height: 95vh; /* Evita que se salga de la pantalla */
+    width: 90vw;
+    background: #0f172a;
+    border-radius: 8px;
+    overflow: hidden; /* Corta cualquier video que intente tapar los bordes */
+    box-shadow: 0 0 50px rgba(0,0,0,1);
+}
+
+/* La barra superior donde están los botones */
+.expandidaHeader {
+    height: 60px; 
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 10;
+    background: #1e293b;
+}
+
+/* El área donde está el Canvas de video */
+.expandidaVideoArea {
+    flex: 1;
+    position: relative;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Esto es lo que evita que el video tape los botones */
+}
+
+/* Asegúrate de que el Canvas no intente superponerse */
+.expandidaCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Mantiene la proporción sin estirarse sobre los controles */
+}
+
+.ptzContainer {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.ptzPad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  background: #0f172a;
+  padding: 10px;
+  border-radius: 50%; /* Pad circular */
+}
+
+.ptzPad button {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: #334155;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ptzPad button:hover {
+  background: #3b82f6;
+}
+
+.btnCentro {
+  background: #475569 !important;
+  cursor: default;
+}
+
+.zoomGroup {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btnZoom {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  background: #334155;
+  color: white;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.ptzSlider {
+  width: 100%;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.ptzPad {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.btnCentro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   🚫 FIX CRÍTICO: PREVENIR DUPLICACIÓN DE ACTIVIDADES
+   FECHA: 30 Enero 2026
+   PROBLEMA: Las actividades aparecen tanto en sidebar como en área de cámaras
+   SOLUCIÓN: Ocultar forzadamente cuando aparecen fuera del sidebar
+   ========================================================================== */
+
+/* Bloquear TODOS los elementos de alerta en el área de cámaras */
+.areaCamaras .scrollAlertas,
+.areaCamaras .itemAlerta,
+.areaCamaras .iconoAlerta,
+.areaCamaras .alertaCuerpo,
+.areaCamaras .alertaTipo,
+.areaCamaras .alertaDetalle,
+.areaCamaras .alertaHora,
+.areaCamaras .syncOk,
+.areaCamaras .syncWait,
+.areaCamaras .vacioText,
+.areaCamaras .headerEvidencia,
+.areaCamaras .contenidoEvidencia,
+.areaCamaras .fotoAlerta,
+.areaCamaras .sinFoto,
+.areaCamaras .footerEvidencia {
+  display: none !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* Asegurar que solo el sidebar muestra estos elementos */
+.sidebarAlertas .scrollAlertas {
+  display: block !important;
+  visibility: visible !important;
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  opacity: 1 !important;
+}
+
+.sidebarAlertas .itemAlerta {
+  display: flex !important;
+  visibility: visible !important;
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* El modal de evidencia debe ser independiente y global */
+.modalEvidencia {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 10000 !important;
+}
+
+/* ==========================================================================
+   🎯 FIX ADICIONAL: Control del Scroll del Sidebar
+   PROBLEMA: Al hacer scroll en el sidebar, las actividades se ven abajo
+   SOLUCIÓN: Limitar altura y hacer scroll más visible
+   ========================================================================== */
+
+/* Lista de actividades con altura limitada y scroll propio */
+.scrollAlertas {
+  max-height: 280px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 0 5px !important;
+  margin-bottom: 15px !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 6px !important;
+  background: #0f172a !important;
+}
+
+/* Scrollbar visible y atractiva para las actividades */
+.scrollAlertas::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.scrollAlertas::-webkit-scrollbar-track {
+  background: #1e293b !important;
+  border-radius: 3px !important;
+}
+
+.scrollAlertas::-webkit-scrollbar-thumb {
+  background: #475569 !important;
+  border-radius: 3px !important;
+}
+
+.scrollAlertas::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6 !important;
+}
+
+/* Asegurar que el contenedor del sidebar también tiene scroll visible */
+.scrollAlertasContainer::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar-track {
+  background: #1e293b !important;
+  border-radius: 4px !important;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar-thumb {
+  background: #3b82f6 !important;
+  border-radius: 4px !important;
+}
+
+.scrollAlertasContainer::-webkit-scrollbar-thumb:hover {
+  background: #2563eb !important;
+}
