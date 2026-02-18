@@ -51,7 +51,11 @@ function App() {
               <div className="layout-seguridad">
                 {/* Aquí podrías poner un Sidebar o Header si quieres */}
                 <div className="main-view">
-                  <DashboardSeguridad user={usuario} onLogout={handleLogout} />
+                  <DashboardSeguridad 
+                    user={usuario} 
+                    onLogout={handleLogout} 
+                    onLoginSuccess={handleLoginSuccess} 
+                  />
                   <aside className="sidebar-alertas">
                     <ListaAlertas />
                   </aside>

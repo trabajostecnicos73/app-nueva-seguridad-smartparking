@@ -12,24 +12,29 @@ const DashboardSeguridad = ({ user, onLogout, onLoginSuccess }) => {
   const [actualizarGrid, setActualizarGrid] = useState(0);
 
   const ejecutarCambioTurno = async (nuevoUsuario, password) => {
-    try {
-      const res = await fetch("http://127.0.0.1:3001/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ usuario: nuevoUsuario, password }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        onLoginSuccess(data);
-        setModalTurnoAbierto(false);
-        alert(`Turno entregado con éxito a: ${data.nombre}`);
-      } else {
-        alert("Error: Credenciales del nuevo guarda inválidas.");
-      }
-    } catch (error) {
-      alert("Error al conectar con el servidor central.");
+  try {
+    const res = await fetch("http://127.0.0.1:3003/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario: nuevoUsuario, password }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // IMPORTANTE: data.usuario contiene el nombre, rol, etc.
+      // Al ejecutar onLoginSuccess(data.usuario), App.jsx actualiza el estado global
+      onLoginSuccess(data.usuario); 
+      
+      setModalTurnoAbierto(false);
+      alert(`✅ Turno entregado con éxito a: ${data.usuario.nombre}`);
+    } else {
+      alert("Error: Credenciales inválidas.");
     }
-  };
+  } catch (error) {
+    alert("Error de conexión con el servidor local.");
+  }
+};
 
   const handleAbrirModalEdicion = (camara) => {
     setCamaraParaEditar(camara);
